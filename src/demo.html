@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Approve the exact change | AFHQ reference build</title>
+<meta name="description" content="Explore a working approval-bound change gateway. Review a proposed business record update, reject stale approvals and export a change receipt.">
+<link rel="stylesheet" href="demo.css">
+<script src="demo.js" defer></script>
+</head>
+<body>
+<main class="shell">
+ <header class="header">
+  <div><div class="eyebrow"><span class="statusDot"></span> AFHQ / WORKING REFERENCE</div><h1>Approve the<br><span>exact change.</span></h1><p>Give an application permission to propose a change without letting it silently overwrite a record. Review the actual values, then commit against the revision you approved.</p></div>
+  <div class="header-aside"><span class="badge">LOCAL · SYNTHETIC</span><strong>01 → 02 → 03</strong><span>Propose, review, apply</span><small>No credentials, personal data, live systems or model calls.</small></div>
+ </header>
+ <section class="chooser" aria-label="Business scenario"><label for="scenario">Try a business scenario</label><select id="scenario"></select><p id="scenarioWhy"></p></section>
+ <div class="stats" aria-label="Current status">
+  <div><span>RECORD REVISION</span><strong id="version">1</strong><small id="recordId"></small></div>
+  <div><span>PROPOSAL STATUS</span><strong id="status">Ready</strong><small id="proposalId">No proposal yet</small></div>
+  <div><span>CHANGE RECEIPTS</span><strong id="receipts">0</strong><small>Only an applied change emits one</small></div>
+ </div>
+ <div class="workspace">
+  <section class="panel record-panel"><div class="section-kicker">01 / PROPOSE</div><h2>Authoritative record</h2><p id="recordTitle"></p><div id="recordFields" class="fields"></div><h3>Proposed values</h3><form id="proposalForm"><div id="proposalFields" class="fields"></div><button class="primary" type="submit" id="propose">Submit change proposal</button></form></section>
+  <section class="panel review-panel"><div class="section-kicker">02 / REVIEW</div><h2>Review exactly what changes</h2><p id="reviewNote">Submit a proposal to inspect before and after values.</p><div id="diff"></div><div class="button-row"><button id="approve" disabled>Approve this version</button><button id="reject" disabled>Reject</button></div><div class="divider"></div><div class="section-kicker">03 / APPLY</div><h2>Commit with revision check</h2><p>Application cannot supply a new payload. The executor uses only the stored, reviewed values.</p><button class="primary" id="apply" disabled>Apply approved change</button><button id="replay" disabled>Retry same request</button></section>
+ </div>
+ <section class="fault panel"><div><div class="section-kicker">TRY A REAL FAILURE CASE</div><h2>Another user edits the record</h2><p>Make an intervening edit while a proposal is pending or approved. See why the gateway refuses to apply an old approval.</p><div id="editPreview" class="signal"></div></div><div><button id="intervene">Simulate manual edit</button><button id="reset" class="quiet">Reset scenario</button></div></section>
+ <div class="result" role="status" aria-live="polite" id="notice">Start with the proposed values. No record changes until approval and application.</div>
+ <div class="workspace lower">
+  <section class="panel"><div class="section-kicker">EVENT HISTORY</div><h2>What happened</h2><ol id="timeline" class="timeline"></ol></section>
+  <section class="panel"><div class="section-kicker">PORTABLE OUTPUT</div><h2>Change receipt</h2><p>CloudEvents-shaped JSON: record ID, previous and new revision, before/after values and actor IDs. Only available after a commit.</p><pre id="receiptText">No change receipt yet.</pre><button id="download" disabled>Download receipt JSON</button></section>
+ </div>
+ <footer><strong>Implementation:</strong> This browser demonstration runs the same deterministic transition function as the Node.js + SQLite backend, but in memory. The backend stores the record and receipt in one transaction. Production requires real authenticated roles, tenant isolation, database access controls, durable outbox delivery and domain-specific rules. No security certification, live service integration or AI model execution is claimed.</footer>
+</main>
+</body>
+</html>

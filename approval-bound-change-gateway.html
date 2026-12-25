@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Approve the exact change | AFHQ reference build</title>
+<meta name="description" content="Explore a working approval-bound change gateway. Review a proposed business record update, reject stale approvals and export a change receipt.">
+<style>:root{color-scheme:dark;--bg:#070910;--surface:#10141e;--surface2:#151b28;--line:#293342;--ink:#edf3f8;--dim:#a0b0c3;--accent:#a3f7ca;--blue:#a3ceed;--warn:#f7c283;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#18302b60 0%,transparent 35%),var(--bg);color:var(--ink);font-size:15px;line-height:1.6}button,input,select{font:inherit}button,select,input{color:var(--ink);border:1px solid #3d5263;border-radius:8px;background:#151d29;padding:.64rem .85rem}button{cursor:pointer;transition:background .15s,border-color .15s;white-space:normal;font-weight:600}button:hover:not(:disabled){border-color:var(--accent);background:#223835}button:disabled{opacity:.43;cursor:not-allowed}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button.primary{background:var(--accent);border-color:var(--accent);color:#0a2420;font-weight:750}button.primary:hover:not(:disabled){background:#d1ffe6}button.quiet{background:transparent;color:var(--dim)}.shell{max-width:1150px;margin:0 auto;padding:46px 28px 30px}.header{display:grid;grid-template-columns:1fr 280px;gap:35px;align-items:end;position:relative;padding:0 0 28px;border-bottom:1px solid var(--line)}.eyebrow,.section-kicker,.stats span{font:700 11px/1.5 ui-monospace,SFMono-Regular,monospace;letter-spacing:.12em;color:var(--accent)}.statusDot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:6px;box-shadow:0 0 12px #a3f7ca50}h1{font-size:clamp(36px,6vw,66px);font-weight:650;line-height:1.02;letter-spacing:-.055em;margin:18px 0 14px}h1 span{color:var(--accent)}h2{font-size:21px;letter-spacing:-.025em;line-height:1.25;margin:8px 0 10px}h3{font-size:14px;margin:18px 0 6px}p{margin:0 0 12px;color:var(--dim)}.header p{max-width:640px;font-size:16px}.header-aside{border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(155deg,#18272180,transparent);border-radius:12px}.badge{font:600 10px ui-monospace,SFMono-Regular,monospace;letter-spacing:.12em;color:var(--accent)}.header-aside strong{font:650 27px ui-monospace,SFMono-Regular,monospace;color:var(--blue)}small{font-size:12px;color:var(--dim)}.chooser{display:grid;grid-template-columns:auto minmax(170px,240px) 1fr;gap:16px;align-items:center;padding:22px 0}.chooser label{font-weight:650}.chooser p{margin:0;font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border:1px solid var(--line);background:var(--line);border-radius:12px;overflow:hidden;margin-bottom:20px}.stats>div{background:var(--surface);padding:18px;min-width:0;display:flex;flex-direction:column}.stats strong{font:650 clamp(22px,4vw,32px)/1.3 ui-monospace,SFMono-Regular,monospace;color:var(--ink);margin:6px 0;overflow-wrap:anywhere}.workspace{display:grid;grid-template-columns:1fr 1.18fr;gap:18px}.panel{background:linear-gradient(165deg,#1a243140,#10141e 55%);border:1px solid var(--line);border-top-color:#435666;border-radius:13px;padding:22px;min-width:0}.fields{display:grid;gap:9px;margin-bottom:14px}.field{display:grid;grid-template-columns:minmax(85px,1fr) 1.2fr;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.field span{color:var(--dim);text-transform:capitalize}.field strong{font-weight:650}.field select,.field input{width:100%;min-width:0}.button-row{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}.divider{height:1px;background:var(--line);margin:22px 0}.diffrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}.diffcell{border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-wrap:anywhere}.diffcell small{display:block;font-family:ui-monospace,SFMono-Regular,monospace;text-transform:uppercase;font-size:10px;letter-spacing:.08em}.changed-old{color:var(--warn);background:#2e261a;border-color:#695235}.changed-new{color:var(--accent);background:#192b26;border-color:#386450}.record-panel button,.review-panel button#apply,.review-panel button#replay{width:100%;margin-top:8px}.fault{display:grid;grid-template-columns:1fr 220px;gap:15px;margin-top:18px;align-items:center;border-top-color:#88633c;background:#201a1470}.fault .section-kicker{color:var(--warn)}.fault button{width:100%;margin:5px 0}.signal{font:600 13px ui-monospace,SFMono-Regular,monospace;color:var(--warn)}.result{padding:13px 16px;margin:15px 0;border:1px solid #375d4b;border-radius:9px;background:#132820;color:#d4f5e4}.result.warn{border-color:#7a5f3c;color:#ffe1b8;background:#302416}.lower{grid-template-columns:1fr 1.18fr}.timeline{list-style:none;margin:10px 0;padding:0}.timeline li{padding:6px 0 12px 14px;border-left:1px solid #405464;position:relative;margin-left:6px;overflow-wrap:anywhere}.timeline li::before{content:"";width:9px;height:9px;border-radius:50%;border:1px solid #18212c;background:var(--accent);position:absolute;left:-5px;top:12px}.timeline li strong{display:block;text-transform:capitalize}.timeline li small{display:block}.timeline .empty{border:0;color:var(--dim);padding-left:0}.timeline .empty::before{display:none}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#090d14;border:1px solid var(--line);border-radius:8px;padding:13px;max-height:245px;overflow:auto;font:12px/1.5 ui-monospace,SFMono-Regular,monospace;color:#b9d6e6}footer{color:var(--dim);font-size:12px;line-height:1.65;border-top:1px solid var(--line);margin-top:24px;padding-top:17px}footer strong{color:var(--ink)}
+@media(max-width:760px){.shell{padding:24px 16px}.header{grid-template-columns:1fr;gap:5px}.header-aside{display:none}.chooser{grid-template-columns:1fr;gap:5px}.workspace,.lower,.fault{grid-template-columns:1fr}.panel{padding:16px}.stats>div{padding:10px}.stats span{font-size:9px;letter-spacing:.02em}.stats small{font-size:10px}.stats strong{font-size:20px}.fault>div:last-child{display:grid;grid-template-columns:1fr 1fr;gap:8px}.field{grid-template-columns:1fr 1.3fr}.diffcell{padding:8px}.header p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+.chooser select{width:100%;min-width:0;max-width:100%}
+@media(max-width:760px){.chooser,.workspace,.lower,.fault{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.chooser>*{min-width:0}}
+</style>
+
+</head>
+<body>
+<main class="shell">
+ <header class="header">
+  <div><div class="eyebrow"><span class="statusDot"></span> AFHQ / WORKING REFERENCE</div><h1>Approve the<br><span>exact change.</span></h1><p>Give an application permission to propose a change without letting it silently overwrite a record. Review the actual values, then commit against the revision you approved.</p></div>
+  <div class="header-aside"><span class="badge">LOCAL · SYNTHETIC</span><strong>01 → 02 → 03</strong><span>Propose, review, apply</span><small>No credentials, personal data, live systems or model calls.</small></div>
+ </header>
+ <section class="chooser" aria-label="Business scenario"><label for="scenario">Try a business scenario</label><select id="scenario"></select><p id="scenarioWhy"></p></section>
+ <div class="stats" aria-label="Current status">
+  <div><span>RECORD REVISION</span><strong id="version">1</strong><small id="recordId"></small></div>
+  <div><span>PROPOSAL STATUS</span><strong id="status">Ready</strong><small id="proposalId">No proposal yet</small></div>
+  <div><span>CHANGE RECEIPTS</span><strong id="receipts">0</strong><small>Only an applied change emits one</small></div>
+ </div>
+ <div class="workspace">
+  <section class="panel record-panel"><div class="section-kicker">01 / PROPOSE</div><h2>Authoritative record</h2><p id="recordTitle"></p><div id="recordFields" class="fields"></div><h3>Proposed values</h3><form id="proposalForm"><div id="proposalFields" class="fields"></div><button class="primary" type="submit" id="propose">Submit change proposal</button></form></section>
+  <section class="panel review-panel"><div class="section-kicker">02 / REVIEW</div><h2>Review exactly what changes</h2><p id="reviewNote">Submit a proposal to inspect before and after values.</p><div id="diff"></div><div class="button-row"><button id="approve" disabled>Approve this version</button><button id="reject" disabled>Reject</button></div><div class="divider"></div><div class="section-kicker">03 / APPLY</div><h2>Commit with revision check</h2><p>Application cannot supply a new payload. The executor uses only the stored, reviewed values.</p><button class="primary" id="apply" disabled>Apply approved change</button><button id="replay" disabled>Retry same request</button></section>
+ </div>
+ <section class="fault panel"><div><div class="section-kicker">TRY A REAL FAILURE CASE</div><h2>Another user edits the record</h2><p>Make an intervening edit while a proposal is pending or approved. See why the gateway refuses to apply an old approval.</p><div id="editPreview" class="signal"></div></div><div><button id="intervene">Simulate manual edit</button><button id="reset" class="quiet">Reset scenario</button></div></section>
+ <div class="result" role="status" aria-live="polite" id="notice">Start with the proposed values. No record changes until approval and application.</div>
+ <div class="workspace lower">
+  <section class="panel"><div class="section-kicker">EVENT HISTORY</div><h2>What happened</h2><ol id="timeline" class="timeline"></ol></section>
+  <section class="panel"><div class="section-kicker">PORTABLE OUTPUT</div><h2>Change receipt</h2><p>CloudEvents-shaped JSON: record ID, previous and new revision, before/after values and actor IDs. Only available after a commit.</p><pre id="receiptText">No change receipt yet.</pre><button id="download" disabled>Download receipt JSON</button></section>
+ </div>
+ <footer><strong>Implementation:</strong> This browser demonstration runs the same deterministic transition function as the Node.js + SQLite backend, but in memory. The backend stores the record and receipt in one transaction. Production requires real authenticated roles, tenant isolation, database access controls, durable outbox delivery and domain-specific rules. No security certification, live service integration or AI model execution is claimed.</footer>
+</main>
+<script>// Portable, deterministic domain engine. No external network or filesystem.
+const scenarios = [
+  {id:'EDU-104',sector:'Education',title:'Move a course session',record:'Photography workshop',fields:{room:'Studio A',seats:18},rules:{room:['Studio A','Studio B','Studio C'],seats:[1,30]},suggested:{room:'Studio B'},intervene:{seats:20},why:'A room change must not overwrite a capacity adjustment made while a coordinator reviews it.'},
+  {id:'LOG-208',sector:'Logistics',title:'Change a loading assignment',record:'Shipment North 208',fields:{dock:'Dock 2',priority:'Normal'},rules:{dock:['Dock 2','Dock 4','Dock 5'],priority:['Normal','Urgent']},suggested:{dock:'Dock 4'},intervene:{priority:'Urgent'},why:'The dispatch desk may update priority while the proposed dock change waits for review.'},
+  {id:'MED-306',sector:'Clinic administration',title:'Route an administrative ticket',record:'Facilities ticket 306',fields:{desk:'Desk 1',queue:'Facilities'},rules:{desk:['Desk 1','Desk 2','Desk 3'],queue:['Facilities','Scheduling','Operations']},suggested:{desk:'Desk 2'},intervene:{queue:'Operations'},why:'A facilities handoff may be rerouted during review. No patient data or clinical decision is involved.'},
+  {id:'LAW-501',sector:'Legal operations',title:'Reassign a document handoff',record:'Template review packet 501',fields:{owner:'Intake team',stage:'Draft'},rules:{owner:['Intake team','Review team','Archive team'],stage:['Draft','Ready']},suggested:{owner:'Review team'},intervene:{stage:'Ready'},why:'Protect a document handoff from an intervening status update. This is administrative, not legal advice.'}
+];
+function initialState(){return {records:scenarios.map(s=>({id:s.id,record:s.record,version:1,fields:structuredClone(s.fields)})),proposals:[],receipts:[],audit:[],nextId:1};}
+class GatewayError extends Error {constructor(code,message){super(message);this.code=code;}}
+function err(code,msg){throw new GatewayError(code,msg);}
+const plain = v=>v!==null && typeof v==='object' && !Array.isArray(v) && Object.getPrototypeOf(v)===Object.prototype;
+function exactKeys(obj,keys){if(!plain(obj))err('INVALID_COMMAND','Expected an object');for(const k of Object.keys(obj)){if(!keys.includes(k))err('UNEXPECTED_FIELD','Unexpected field: '+k);}for(const k of keys){if(!Object.hasOwn(obj,k))err('INVALID_COMMAND','Missing field: '+k);}}
+function str(v){return typeof v==='string'&&/^[A-Za-z0-9_-]{1,80}$/.test(v);}
+function rec(s,id){return s.records.find(r=>r.id===id)??err('NOT_FOUND','Record not found');}
+function prop(s,id){return s.proposals.find(p=>p.id===id)??err('NOT_FOUND','Proposal not found');}
+function permitted(actor,role){if(!actor||!str(actor.id)||actor.role!==role)err('FORBIDDEN','Requires '+role+' role');}
+function changesFor(r,changes){
+  if(!plain(changes)||Object.keys(changes).length===0)err('INVALID_VALUE','Supply at least one field');
+  const schema=scenarios.find(s=>s.id===r.id).rules;
+  const sorted={};
+  for(const k of Object.keys(changes).sort()){
+    if(!Object.hasOwn(schema,k))err('FIELD_NOT_ALLOWED','Field not allowed: '+k);
+    const v=changes[k], rule=schema[k];
+    if(typeof rule[0]==='number'){
+      if(!Number.isSafeInteger(v)||v<rule[0]||v>rule[1])err('INVALID_VALUE','Invalid '+k);
+    }else if(!rule.includes(v))err('INVALID_VALUE','Invalid '+k);
+    sorted[k]=v;
+  }
+  return sorted;
+}
+function requireChange(r,changes){if(Object.entries(changes).every(([k,v])=>r.fields[k]===v))err('NO_CHANGE','No field is changed');}
+function log(s,actor,at,type,details){s.audit.push({seq:s.audit.length+1,at,actor:actor.id,role:actor.role,type,...details});}
+function stale(s,p,r,actor,at){p.status='stale';p.actualVersion=r.version;log(s,actor,at,'stale',{proposalId:p.id,recordId:r.id,baseVersion:p.baseVersion,actualVersion:r.version});return{status:'stale',proposal:p};}
+// Authorization comes from the host adapter, never from command JSON. Demo actors are synthetic.
+function transition(input,actor,command,at){
+  if(!plain(command)||typeof command.type!=='string')err('INVALID_COMMAND','Unknown command');
+  const s=structuredClone(input);let result;
+  switch(command.type){
+    case 'propose':{
+      permitted(actor,'proposer');exactKeys(command,['type','recordId','changes','requestId']);
+      if(!str(command.requestId))err('INVALID_VALUE','Invalid request ID');
+      const r=rec(s,command.recordId), changes=changesFor(r,command.changes);
+      const prev=s.proposals.find(p=>p.requestId===command.requestId&&p.proposer===actor.id);
+      if(prev){
+        if(prev.recordId!==r.id||JSON.stringify(prev.changes)!==JSON.stringify(changes))err('IDEMPOTENCY_CONFLICT','Request ID was used for different content');
+        result={status:prev.status,proposal:prev,replayed:true};break;
+      }
+      requireChange(r,changes);
+      const p={id:'CHG-'+String(s.nextId++).padStart(4,'0'),requestId:command.requestId,recordId:r.id,proposer:actor.id,baseVersion:r.version,before:structuredClone(r.fields),after:{...r.fields,...changes},changes,status:'pending',createdAt:at};
+      s.proposals.push(p);log(s,actor,at,'proposed',{proposalId:p.id,recordId:r.id,baseVersion:p.baseVersion});result={status:p.status,proposal:p};break;
+    }
+    case 'approve':
+    case 'reject':{
+      permitted(actor,'reviewer');exactKeys(command,['type','proposalId']);
+      const p=prop(s,command.proposalId);
+      if(actor.id===p.proposer)err('SELF_APPROVAL','Reviewer must differ from proposer');
+      if(p.status!=='pending')err('NOT_PENDING','Only pending proposals can be reviewed');
+      const r=rec(s,p.recordId);
+      if(command.type==='approve'&&r.version!==p.baseVersion){result=stale(s,p,r,actor,at);break;}
+      p.status=command.type==='approve'?'approved':'rejected';p.reviewer=actor.id;p.reviewedAt=at;
+      log(s,actor,at,p.status,{proposalId:p.id,recordId:p.recordId});result={status:p.status,proposal:p};break;
+    }
+    case 'apply':{
+      permitted(actor,'executor');exactKeys(command,['type','proposalId']);
+      const p=prop(s,command.proposalId);
+      if(p.status==='applied'){result={status:p.status,proposal:p,receipt:s.receipts.find(e=>e.id===p.id),replayed:true};break;}
+      if(p.status!=='approved')err('NOT_APPROVED','Cannot apply without approval');
+      const r=rec(s,p.recordId);
+      if(r.version!==p.baseVersion){result=stale(s,p,r,actor,at);break;}
+      // Only stored fields are applied. The command contains no replacement payload.
+      r.fields=structuredClone(p.after);r.version++;
+      p.status='applied';p.appliedAt=at;
+      const receipt={specversion:'1.0',id:p.id,source:'/approval-bound-change-gateway',type:'com.example.record.changed.v1',subject:r.id,time:at,datacontenttype:'application/json',data:{recordId:r.id,proposalId:p.id,baseVersion:p.baseVersion,newVersion:r.version,before:p.before,after:p.after,proposer:p.proposer,reviewer:p.reviewer,executor:actor.id}};
+      s.receipts.push(receipt);log(s,actor,at,'applied',{proposalId:p.id,recordId:r.id,receiptId:receipt.id,newVersion:r.version});
+      result={status:p.status,proposal:p,receipt};break;
+    }
+    case 'edit':{
+      permitted(actor,'editor');exactKeys(command,['type','recordId','changes']);
+      const r=rec(s,command.recordId),changes=changesFor(r,command.changes);requireChange(r,changes);
+      r.fields={...r.fields,...changes};r.version++;log(s,actor,at,'manual_edit',{recordId:r.id,newVersion:r.version});
+      result={status:'edited',record:r};break;
+    }
+    default:err('INVALID_COMMAND','Unknown command');
+  }
+  return {state:s,result};
+}
+
+(()=>{
+  const $=id=>document.getElementById(id);
+  const actor={proposer:{id:'app-01',role:'proposer'},reviewer:{id:'reviewer-01',role:'reviewer'},executor:{id:'worker-01',role:'executor'},editor:{id:'manual-01',role:'editor'}};
+  let s=initialState(), current=scenarios[0], proposalId=null, count=1;
+  function elem(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+  function notify(msg,warn=false){$('notice').textContent=msg;$('notice').classList.toggle('warn',warn);}
+  function record(){return s.records.find(r=>r.id===current.id);}
+  function proposal(){return s.proposals.find(p=>p.id===proposalId);}
+  function run(role,command){
+    try{
+      const r=transition(s,actor[role],command,new Date().toISOString());s=r.state;
+      if(r.result.proposal)proposalId=r.result.proposal.id;
+      const status=r.result.status;
+      const message=r.result.replayed?'Retry returned the original receipt. No additional record change.':({pending:'Proposal saved. The authoritative record is unchanged.',approved:'Exact values and revision approved. Execute the stored proposal when ready.',rejected:'Proposal rejected. The authoritative record is unchanged.',stale:'Revision changed since proposal. No approved write occurred. Submit a fresh change.',applied:'Change committed. Record revision advanced and exactly one receipt emitted.',edited:'Manual edit committed. Any proposal for the old revision is now stale.'}[status]);
+      notify(message||status,status==='stale'||status==='rejected');
+      render();return r.result;
+    }catch(e){notify(e.message,true);return null;}
+  }
+  function setScenario(id){current=scenarios.find(x=>x.id===id);s=initialState();proposalId=null;count=1;render();notify('Start with the proposed values. No record changes until approval and application.');}
+  function render(){
+    const r=record(),p=proposal(),receipt=s.receipts.find(x=>x.id===proposalId);
+    $('scenarioWhy').textContent=current.why;
+    $('version').textContent=r.version;
+    $('recordId').textContent=r.id;
+    $('status').textContent=p?({pending:'Pending',approved:'Approved',rejected:'Rejected',stale:'Stale',applied:'Applied'})[p.status]:'Ready';
+    $('proposalId').textContent=p?p.id+' · base v'+p.baseVersion:'No proposal yet';
+    $('receipts').textContent=s.receipts.length;
+    $('recordTitle').textContent=r.record;
+    const rf=$('recordFields');rf.replaceChildren();
+    const pf=$('proposalFields');pf.replaceChildren();
+    for(const [k,v] of Object.entries(r.fields)){
+      const row=elem('div',undefined,'field');row.append(elem('span',k),elem('strong',String(v)));rf.append(row);
+      const entry=elem('label',undefined,'field');entry.append(elem('span',k));
+      const rule=current.rules[k];let control;
+      if(typeof rule[0]==='number'){control=elem('input');control.type='number';control.min=rule[0];control.max=rule[1];control.step='1';control.value=current.suggested[k]??v;}
+      else{control=elem('select');for(const opt of rule){const option=elem('option',opt);option.value=opt;control.append(option)}control.value=current.suggested[k]??v;}
+      control.name=k;control.setAttribute('aria-label','Proposed '+k);entry.append(control);pf.append(entry);
+    }
+    const active=p&&['pending','approved'].includes(p.status);
+    $('propose').disabled=!!active;
+    $('reviewNote').textContent=p?'Proposal '+p.id+' is bound to revision '+p.baseVersion+'. Current revision '+r.version+'.':'Submit a proposal to inspect before and after values.';
+    $('diff').replaceChildren();
+    if(p)for(const k of Object.keys(p.before)){
+      const diff=elem('div',undefined,'diffrow'),changed=p.before[k]!==p.after[k];
+      const a=elem('div',undefined,'diffcell'+(changed?' changed-old':'')),b=elem('div',undefined,'diffcell'+(changed?' changed-new':''));
+      a.append(elem('small','Before · '+k),elem('strong',String(p.before[k])));
+      b.append(elem('small','After · '+k),elem('strong',String(p.after[k])));
+      diff.append(a,b);$('diff').append(diff);
+    }
+    $('approve').disabled=p?.status!=='pending';$('reject').disabled=p?.status!=='pending';$('apply').disabled=p?.status!=='approved';$('replay').disabled=p?.status!=='applied';
+    $('editPreview').textContent=Object.entries(current.intervene).map(([k,v])=>k+': '+r.fields[k]+' → '+v).join(', ');
+    $('intervene').disabled=Object.entries(current.intervene).every(([k,v])=>r.fields[k]===v);
+    $('timeline').replaceChildren();
+    if(!s.audit.length)$('timeline').append(elem('li','No actions yet.','empty'));
+    for(const event of s.audit){const li=elem('li');li.append(elem('strong',event.type.replaceAll('_',' ')),elem('small',event.actor+' · '+(event.proposalId??event.recordId)+' · action '+event.seq));$('timeline').append(li);}
+    $('receiptText').textContent=receipt?JSON.stringify(receipt,null,2):'No change receipt for this proposal.';
+    $('download').disabled=!receipt;
+  }
+  for(const scenario of scenarios){const option=elem('option',scenario.sector);option.value=scenario.id;$('scenario').append(option);}
+  $('scenario').addEventListener('change',e=>setScenario(e.target.value));
+  $('proposalForm').addEventListener('submit',e=>{e.preventDefault();const r=record(),values={};for(const [k,v] of new FormData(e.target)){const value=typeof r.fields[k]==='number'?Number(v):v;if(value!==r.fields[k])values[k]=value;}run('proposer',{type:'propose',recordId:current.id,changes:values,requestId:'browser-'+count++})});
+  $('approve').addEventListener('click',()=>run('reviewer',{type:'approve',proposalId}));
+  $('reject').addEventListener('click',()=>run('reviewer',{type:'reject',proposalId}));
+  $('apply').addEventListener('click',()=>run('executor',{type:'apply',proposalId}));
+  $('replay').addEventListener('click',()=>run('executor',{type:'apply',proposalId}));
+  $('intervene').addEventListener('click',()=>run('editor',{type:'edit',recordId:current.id,changes:current.intervene}));
+  $('reset').addEventListener('click',()=>setScenario(current.id));
+  $('download').addEventListener('click',()=>{const receipt=s.receipts.find(x=>x.id===proposalId);if(!receipt)return;const url=URL.createObjectURL(new Blob([JSON.stringify(receipt,null,2)],{type:'application/json'}));const a=elem('a');a.href=url;a.download=receipt.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+  setScenario(current.id);
+})();
+</script>
+</body>
+</html>

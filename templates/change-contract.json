@@ -1,0 +1,26 @@
+{
+  "description": "Synthetic approval-bound record change contract. Replace the example with your own fields and allowed values, not live confidential data.",
+  "record": {"id": "EDU-104", "version": 1, "fields": {"room":"Studio A","seats":18}},
+  "proposer_command": {"type":"propose","recordId":"EDU-104","changes":{"room":"Studio B"},"requestId":"unique-per-actor"},
+  "reviewer_command": {"type":"approve","proposalId":"CHG-0001"},
+  "executor_command": {"type":"apply","proposalId":"CHG-0001"},
+  "expected_outcome": {"recordVersion":2,"room":"Studio B","receiptCount":1},
+  "invariants": [
+    "Only validated fields can be proposed.",
+    "Proposals never directly update authoritative records.",
+    "Reviewer identity differs from proposer.",
+    "Executor accepts only proposal ID, not replacement fields.",
+    "Current record revision must equal approved base revision.",
+    "Record change and outbox insertion are atomic.",
+    "Duplicate delivery does not cause a second effect.",
+    "A downstream consumer detects missing or out-of-order revisions."
+  ],
+  "failure_cases": [
+    {"case":"same request ID, different proposed values","expected":"IDEMPOTENCY_CONFLICT"},
+    {"case":"unapproved application","expected":"NOT_APPROVED"},
+    {"case":"intervening edit since approval","expected":"stale; zero new receipt"},
+    {"case":"outbox insert failure","expected":"transaction rollback"},
+    {"case":"duplicate receipt","expected":"duplicate; no second downstream update"},
+    {"case":"out-of-order receipt","expected":"REFRESH_REQUIRED"}
+  ]
+}

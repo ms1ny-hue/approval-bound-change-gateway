@@ -1,0 +1,12 @@
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+const root=new URL('../',import.meta.url);
+const read=name=>readFileSync(new URL('src/'+name,root),'utf8');
+const write=(file,data)=>writeFileSync(new URL(file,root),data);
+const js=read('core.mjs').replace(/^export /gm,'')+'\n'+read('demo-ui.js');
+const css=read('demo.css'), html=read('demo.html');
+mkdirSync(new URL('docs/',root),{recursive:true});
+write('docs/index.html',html);
+write('docs/demo.css',css);
+write('docs/demo.js',js);
+write('approval-bound-change-gateway.html',html.replace('<link rel="stylesheet" href="demo.css">','<style>'+css+'</style>').replace('<script src="demo.js" defer></script>','').replace('</body>','<script>'+js+'</script>\n</body>'));
+console.log('Built docs/ and the self-contained HTML from the shared engine.');
