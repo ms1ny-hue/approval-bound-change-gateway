@@ -4,9 +4,11 @@ Turn an application suggestion into a reviewed business-record change, without s
 
 **A runnable Node.js + SQLite reference implementation with a browser demo, HTTP API and a separate CloudEvents-shaped receipt consumer.** No dependencies, external calls, credentials, model inference or real business data.
 
+[Open the interactive public demo on Agentic Finance HQ](https://agenticfinancehq.com/work/approval-bound-change-gateway). The demo runs in browser memory; the Node.js HTTP API and SQLite consumer run locally. No live API service or external provider integration is implied.
+
 ## Try it in two minutes
 
-1. Use Node.js 24 or later. The current reference was tested on Node.js 26.8.1 with SQLite 3.53.4. Node 24 compatibility is covered by the included CI matrix, but was not locally verified.
+1. Use Node.js 24 or later. The current reference was tested on Node.js 26.8.1 with SQLite 3.53.4. The [GitHub Actions run](https://github.com/ms1ny-hue/approval-bound-change-gateway/actions/runs/51850181775) also passed the 33-test suite, example, demo build and generated-file diff on Node.js 24 and 26.
 2. Run `npm test` and `npm run example`.
 3. Run `npm run build`, then open `approval-bound-change-gateway.html` directly in a browser. There is no install step, server or network needed.
 
