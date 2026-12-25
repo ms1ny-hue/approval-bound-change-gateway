@@ -35,6 +35,10 @@ Choose one of four synthetic business scenarios. Submit a proposed change, revie
 
 The same pure transition engine drives the static browser experience and a local Node HTTP server. The backend locks before reading the current revision and commits the updated record and receipt together. It keeps a simple snapshot row for clarity, plus a separate SQL outbox. The downstream consumer reads a structured event, checks its revision and prior state, deduplicates by source/event ID, and updates its own separate SQLite projection. A duplicate delivery is a no-op; an out-of-order or missed update requires a refresh. This is a small-scale teaching implementation, not an event broker or delivery guarantee.
 
+## External provider adapter: reviewed calendar changes
+
+The [Google Calendar-shaped conditional update adapter](src/adapters/README.md) adds a synthetic localhost HTTP provider, ETag-bound approval, 412 stale rejection and read-back reconciliation with a private operation marker after a lost successful response. It records dispatch intent durably and does not blindly retry. Run `node src/adapters/calendar-example.mjs`. Four scenarios and 14 additional tests; no Google account access or live provider writes were performed.
+
 ## Applications
 
 | Business problem | What changes | Why review matters |
@@ -83,7 +87,7 @@ For a stale version, the API returns HTTP 409 and persists the stale terminal st
 
 ## What is verified?
 
-The 33 locally passing tests exercise separated role checks, input allowlists, approval binding, stale revisions, duplicate requests, two proposals for the same revision, transactional rollback if outbox insertion fails, persistence across reopening, two independent SQLite connections, an actual localhost HTTP server, and an independent event consumer that rejects duplicate/conflicting or out-of-order deliveries. The Chrome browser check (`npm run test:browser`; set `CHROME_PATH` if needed) exercised 16 scenario paths at 1440px and 390px, with no exceptions or horizontal overflow. Re-run tests in your environment; there is no claimed production performance or customer result.
+The original 33 locally passing gateway tests exercise separated role checks, input allowlists, approval binding, stale revisions, duplicate requests, two proposals for the same revision, transactional rollback if outbox insertion fails, persistence across reopening, two independent SQLite connections, an actual localhost HTTP server, and an independent event consumer that rejects duplicate/conflicting or out-of-order deliveries. The Chrome browser check (`npm run test:browser`; set `CHROME_PATH` if needed) exercised 16 scenario paths at 1440px and 390px, with no exceptions or horizontal overflow. Re-run tests in your environment; there is no claimed production performance or customer result.
 
 ## Files
 
