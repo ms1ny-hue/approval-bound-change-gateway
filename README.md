@@ -6,6 +6,8 @@ Turn an application suggestion into a reviewed business-record change, without s
 
 [Open the interactive public demo on Agentic Finance HQ](https://agenticfinancehq.com/work/approval-bound-change-gateway). The demo runs in browser memory; the Node.js HTTP API and SQLite consumer run locally. No live API service or external provider integration is implied.
 
+[![Approval-bound change gateway architecture: propose a change, review exact values and commit with a receipt](docs/visuals/project-cover.webp)](https://agenticfinancehq.com/work/approval-bound-change-gateway)
+
 ## Try it in two minutes
 
 1. Use Node.js 24 or later. The current reference was tested on Node.js 26.8.1 with SQLite 3.53.4. The [GitHub Actions run](https://github.com/ms1ny-hue/approval-bound-change-gateway/actions/runs/51850181775) also passed the 33-test suite, example, demo build and generated-file diff on Node.js 24 and 26.
@@ -13,6 +15,10 @@ Turn an application suggestion into a reviewed business-record change, without s
 3. Run `npm run build`, then open `approval-bound-change-gateway.html` directly in a browser. There is no install step, server or network needed.
 
 Choose one of four synthetic business scenarios. Submit a proposed change, review the exact before/after values, and apply it. Retry the application and notice there is still one receipt. Alternatively, after approval, simulate an intervening edit, then try applying: the gateway preserves the newer record and rejects the stale proposal. Submit a fresh proposal for the new revision.
+
+**A real run of the browser simulation:** a coordinator proposes changing a workshop room, approves revision 1, and then another edit changes the capacity to 20. The proposal becomes stale at revision 2, the record remains in Studio A, and no change receipt is issued. The screenshot below uses synthetic records, not a customer deployment.
+
+![Browser simulation showing revision 2, stale proposal from revision 1, preserved room Studio A and 20 seats, and zero receipts](docs/visuals/stale-approval.webp)
 
 ## What is being integrated?
 
